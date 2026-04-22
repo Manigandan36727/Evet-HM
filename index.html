@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>NumDuel — Multiplayer Number Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body, #root { height: 100%; }
+      body {
+        background: #05030f;
+        color: #fff;
+        font-family: 'Space Mono', monospace;
+        overflow-x: hidden;
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;
+      }
+      input::placeholder { color: #ffffff30; }
+      input::-webkit-outer-spin-button,
+      input::-webkit-inner-spin-button { -webkit-appearance: none; }
+      input[type=number] { -moz-appearance: textfield; }
+      ::-webkit-scrollbar { width: 4px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #a78bfa44; border-radius: 2px; }
+
+      @keyframes twinkle {
+        from { opacity: 0.08; transform: scale(0.7); }
+        to   { opacity: 0.8; transform: scale(1.4); }
+      }
+      @keyframes float-up {
+        0%   { opacity: 1; transform: translate(0,0) rotate(0deg) scale(1); }
+        100% { opacity: 0; transform: translate(var(--vx), var(--vy)) rotate(540deg) scale(0.2); }
+      }
+      @keyframes pulse-ring {
+        0%   { transform: scale(0.85); opacity: 0.9; }
+        100% { transform: scale(2.4); opacity: 0; }
+      }
+      @keyframes slide-up {
+        from { opacity: 0; transform: translateY(28px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes slide-in-right {
+        from { opacity: 0; transform: translateX(36px); }
+        to   { opacity: 1; transform: translateX(0); }
+      }
+      @keyframes slide-in-left {
+        from { opacity: 0; transform: translateX(-36px); }
+        to   { opacity: 1; transform: translateX(0); }
+      }
+      @keyframes bounce-y {
+        from { transform: translateY(0px); }
+        to   { transform: translateY(-10px); }
+      }
+      @keyframes clue-pop {
+        0%   { transform: scale(0) rotate(-15deg); opacity: 0; }
+        65%  { transform: scale(1.25) rotate(4deg); opacity: 1; }
+        100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      }
+      @keyframes glow-breathe {
+        0%,100% { box-shadow: 0 0 16px var(--gc, #a78bfa33); }
+        50%      { box-shadow: 0 0 44px var(--gc, #a78bfa77); }
+      }
+      @keyframes scanner-line {
+        0%   { top: -2px; opacity: 0; }
+        10%  { opacity: 1; }
+        90%  { opacity: 1; }
+        100% { top: 100%; opacity: 0; }
+      }
+      @keyframes win-pop {
+        0%   { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+        65%  { transform: scale(1.12) rotate(2deg); opacity: 1; }
+        100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      }
+      @keyframes ripple-out {
+        0%   { transform: scale(1); opacity: 0.7; }
+        100% { transform: scale(3.5); opacity: 0; }
+      }
+      @keyframes shimmer-slide {
+        0%   { background-position: -200% center; }
+        100% { background-position: 200% center; }
+      }
+      @keyframes orbit {
+        from { transform: rotate(0deg) translateX(var(--r, 70px)) rotate(0deg); }
+        to   { transform: rotate(360deg) translateX(var(--r, 70px)) rotate(-360deg); }
+      }
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+      }
+      @keyframes spin-rev {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(-360deg); }
+      }
+      @keyframes digit-in {
+        0%   { transform: translateY(-120%) scale(0.6); opacity: 0; }
+        70%  { transform: translateY(8%) scale(1.05); opacity: 1; }
+        100% { transform: translateY(0) scale(1); opacity: 1; }
+      }
+      @keyframes number-shake {
+        0%,100% { transform: translateX(0); }
+        20%     { transform: translateX(-6px) rotate(-2deg); }
+        40%     { transform: translateX(6px) rotate(2deg); }
+        60%     { transform: translateX(-4px); }
+        80%     { transform: translateX(4px); }
+      }
+      @keyframes connected-flash {
+        0%,100% { background: #34d39914; }
+        50%     { background: #34d39930; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
